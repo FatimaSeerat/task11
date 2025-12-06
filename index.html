@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simulated Fish Weight Check</title>
+</head>
+<body>
+  <h1>Fish Weight Check</h1>
+  
+  <!-- Input fields -->
+  <label for="weight">Fish Weight:</label>
+  <input type="number" id="weight" step="0.1" value="4.5">
+  <br><br>
+  
+  <label for="minWeight">Minimum Weight:</label>
+  <input type="number" id="minWeight" step="0.1" value="3.0">
+  <br><br>
+  
+  <button id="checkButton">Check Fish</button>
+  
+  <h2 id="result"></h2>
+  
+  <script>
+    // Callback function to display result
+    function scoringCallback(result) {
+      const resultEl = document.getElementById("result");
+      resultEl.textContent = "Result of check: " + result;
+    }
+
+    // Function to check fish weight with 2 seconds delay
+    function checkFishWeight(weight, minWeight, callback) {
+      setTimeout(() => {
+        if (weight >= minWeight) {
+          callback("Pass");
+        } else {
+          callback("Fail");
+        }
+      }, 2000);
+    }
+
+    // Button click event
+    const button = document.getElementById("checkButton");
+    button.addEventListener("click", () => {
+      const weight = parseFloat(document.getElementById("weight").value);
+      const minWeight = parseFloat(document.getElementById("minWeight").value);
+      
+      // Show a temporary message while waiting
+      document.getElementById("result").textContent = "Checking...";
+      
+      // Call the function
+      checkFishWeight(weight, minWeight, scoringCallback);
+    });
+  </script>
+</body>
+</html>
